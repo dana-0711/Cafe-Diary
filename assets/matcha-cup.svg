@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340" role="img" aria-label="Clear iced matcha cup">
+  <defs>
+    <linearGradient id="plastic" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#dff4f5" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#2d3b1e" flood-opacity=".2"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M55 77h150l-17 220c-2 24-23 37-58 37s-56-13-58-37L55 77Z" fill="url(#plastic)" stroke="#aebbb0" stroke-width="5"/>
+    <ellipse cx="130" cy="78" rx="78" ry="26" fill="none" stroke="#aebbb0" stroke-width="6"/>
+    <ellipse cx="130" cy="75" rx="64" ry="17" fill="none" stroke="#d9ece6" stroke-width="7"/>
+    <path d="M72 142h116M76 205h108M82 270h96" fill="none" stroke="#c9d4cb" stroke-width="4" opacity=".22"/>
+    <g fill="#f7ffff" opacity=".24" stroke="#cad8d0" stroke-width="2">
+      <rect x="88" y="51" width="35" height="24" rx="7" transform="rotate(-12 105 63)"/>
+      <rect x="126" y="55" width="34" height="23" rx="7" transform="rotate(8 143 66)"/>
+      <rect x="156" y="49" width="31" height="22" rx="7" transform="rotate(-18 171 60)"/>
+      <rect x="105" y="112" width="20" height="17" rx="5" transform="rotate(13 115 120)"/>
+      <rect x="150" y="153" width="18" height="30" rx="5" transform="rotate(-16 159 168)"/>
+      <rect x="82" y="187" width="16" height="27" rx="5" transform="rotate(-12 90 201)"/>
+    </g>
+    <path d="M83 84c31 10 64 10 95 0" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".22"/>
+  </g>
+</svg>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Field Notes</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="opening-diary" aria-label="Cafe Field Notes opening animation">
+      <div class="book-stage">
+        <div class="book-stage-inner">
+          <div class="book-shadow"></div>
+          <div class="book">
+            <div class="book-page left-page">
+              <div class="page-lines"></div>
+              <div class="mini-ticket intro-ticket">
+                <span class="intro-drink">matcha</span>
+                <em class="intro-name">Marigold Matcha</em>
+                <strong class="intro-rating">10/10</strong>
+              </div>
+            </div>
+            <div class="book-page right-page">
+              <div class="page-lines"></div>
+              <div class="mini-ticket coffee-mini intro-ticket">
+                <span class="intro-drink">coffee</span>
+                <em class="intro-name">Paper Cup Coffee</em>
+                <strong class="intro-rating">8/10</strong>
+              </div>
+            </div>
+            <div class="book-cover left-cover"></div>
+            <div class="book-cover right-cover">
+              <span>Cafe</span>
+              <strong>Field Notes</strong>
+            </div>
+          </div>
+          <div class="pop-drink pop-matcha intro-drink-cup drink-matcha">
+            <div class="cup-liquid" aria-hidden="true"></div>
+            <img class="cup-image intro-cup-shell" src="./assets/matcha-cup.svg" alt="" />
+          </div>
+          <div class="pop-drink pop-coffee intro-drink-cup drink-coffee">
+            <div class="cup-liquid" aria-hidden="true"></div>
+            <img class="cup-image intro-cup-shell" src="./assets/coffee-cup.svg" alt="" />
+          </div>
+          <h2 class="opening-title">Cafe Field Notes</h2>
+        </div>
+      </div>
+    </section>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">personal cafe scrapbook</p>
+          <h1 id="page-title">Cafe Field Notes</h1>
+          <p class="intro">
+            A cozy journal of tried cafes, tiny orders, favorite seats, and matcha moods.
+          </p>
+        </div>
+        <div class="photostrip" aria-label="Cafe scrapbook photo strip">
+          <figure><img src="./assets/cute-cafe-placeholder.svg" alt="Cute cafe scrapbook collage" /></figure>
+          <figure><img src="./assets/cute-cafe-placeholder.svg" alt="Cute cafe scrapbook collage detail" /></figure>
+          <figure><img src="./assets/cute-cafe-placeholder.svg" alt="Cute cafe scrapbook collage detail" /></figure>
+        </div>
+      </section>
+
+      <nav class="review-tabs" aria-label="Cafe scrapbook sections">
+        <button class="tab-button is-active" type="button" data-tab="reviews">Reviews</button>
+        <button class="tab-button" type="button" data-tab="upload">Upload review</button>
+      </nav>
+
+      <section id="scrapbook-workspace" class="workspace reviews-mode" aria-label="Cafe scrapbook">
+        <aside class="entry-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">new page</p>
+            <h2>Add a Cafe</h2>
+          </div>
+
+          <form id="cafe-form">
+            <label>
+              <span>Cafe name</span>
+              <input id="cafe-name-input" name="name" type="text" placeholder="Maru Coffee" required autocomplete="off" />
+            </label>
+
+            <div class="place-lookup">
+              <button id="find-place-button" class="lookup-button" type="button">Find location</button>
+              <p id="lookup-status" class="lookup-status" aria-live="polite"></p>
+              <div id="place-results" class="place-results" hidden></div>
+            </div>
+
+            <label>
+              <span>Pinpoint location</span>
+              <input id="location-input" name="location" type="text" placeholder="Los Feliz, LA" required />
+            </label>
+
+            <label>
+              <span>Actual address</span>
+              <input id="address-input" name="address" type="text" placeholder="123 Cafe St, Los Angeles, CA" />
+            </label>
+
+            <label>
+              <span>Order ticket</span>
+              <textarea name="order" rows="3" placeholder="Iced matcha latte, almond croissant"></textarea>
+            </label>
+
+            <fieldset class="drink-field">
+              <legend>Rating cup</legend>
+              <label>
+                <input name="drink" type="radio" value="matcha" checked />
+                <span>Matcha</span>
+              </label>
+              <label>
+                <input name="drink" type="radio" value="coffee" />
+                <span>Coffee</span>
+              </label>
+            </fieldset>
+
+            <label>
+              <span>Journal note</span>
+              <textarea name="note" rows="4" placeholder="Soft morning light, quiet corner table, worth bringing a friend."></textarea>
+            </label>
+
+            <label>
+              <span>Tags</span>
+              <input name="tags" type="text" placeholder="study spot, matcha, pastries" />
+            </label>
+
+            <label>
+              <span>Personal photos</span>
+              <input name="photos" type="file" accept="image/*" multiple />
+            </label>
+
+            <div class="rating-field">
+              <div>
+                <span class="field-label">Cup rating</span>
+                <output id="rating-output">9.0 / 10</output>
+              </div>
+              <input id="rating-input" name="rating" type="range" min="0" max="10" step="0.5" value="9" />
+            </div>
+
+            <button class="primary-action" type="submit">Add to scrapbook</button>
+          </form>
+        </aside>
+
+        <section class="board-area">
+          <div class="toolbar" aria-label="Cafe filters">
+            <label class="search-wrap">
+              <span>Find</span>
+              <input id="search-input" type="search" placeholder="name, location, tag" />
+            </label>
+            <button id="reset-button" class="quiet-button" type="button">Reset samples</button>
+          </div>
+
+          <div id="cafe-board" class="cafe-board" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="cafe-card-template">
+      <article class="cafe-card">
+        <button class="delete-button" type="button" aria-label="Remove cafe">x</button>
+        <div class="photo-stack">
+          <div class="tape tape-left"></div>
+          <div class="photo-grid"></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-main">
+            <p class="ticket-label"></p>
+            <button class="cafe-name-button" type="button"></button>
+            <div class="directions-choice" hidden aria-label="Choose directions app">
+              <a class="direction-link google-map" target="_blank" rel="noopener">Google Maps</a>
+              <a class="direction-link apple-map" target="_blank" rel="noopener">Apple Maps</a>
+            </div>
+            <p class="pin"></p>
+            <p class="order"></p>
+          </div>
+          <div class="drink-rating" aria-label="">
+            <div class="cup-image-frame">
+              <div class="cup-liquid" aria-hidden="true"></div>
+              <img class="cup-image cup-shell" alt="" />
+            </div>
+            <p></p>
+          </div>
+        </div>
+        <p class="note"></p>
+        <section class="ticket-social" aria-label="Cafe reactions and comments">
+          <div class="reaction-row">
+            <button class="reaction-button" type="button" data-reaction="love">love <span>0</span></button>
+            <button class="reaction-button" type="button" data-reaction="yum">yum <span>0</span></button>
+            <button class="reaction-button" type="button" data-reaction="want">want <span>0</span></button>
+          </div>
+          <form class="comment-form">
+            <input name="comment" type="text" placeholder="Add a comment" />
+            <button type="submit">Post</button>
+          </form>
+          <div class="comment-list"></div>
+        </section>
+        <div class="tags"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
